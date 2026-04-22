@@ -1,10 +1,21 @@
-# 🏭 Adventure Works Data Engineering Pipeline (Azure | ADF | Databricks | Synapse)
+# 🏭 Adventure Works Data Pipeline on Azure (ADF | Databricks | Synapse | Medallion Architecture)
 
 ## 📌 Overview
 
-This project implements a **production-grade, end-to-end data engineering pipeline** using the **Adventure Works dataset** on Microsoft Azure. It follows the **Medallion Architecture (Bronze → Silver → Gold)** to ensure scalability, reliability, and high-quality data for analytics and reporting.
+This project implements a **production-grade, end-to-end batch data engineering pipeline** on Azure using the **Adventure Works dataset**. The solution follows the **Medallion Architecture (Bronze → Silver → Gold)** to ensure scalability, data quality, and maintainability.
 
-The pipeline ingests raw data from external sources, processes it through distributed computing (Databricks), and delivers **analytics-ready datasets** for business intelligence tools like Power BI.
+The pipeline ingests raw data from external sources, processes it using distributed computing (Databricks), and delivers **analytics-ready datasets** for reporting and business intelligence using Synapse and Power BI.
+
+---
+
+## ⚡ Key Highlights (Quick Summary)
+
+- Built end-to-end Azure data pipeline using ADF, Databricks, ADLS, and Synapse  
+- Implemented Medallion Architecture (Bronze → Silver → Gold)  
+- Designed scalable ingestion using parameterized ADF pipelines  
+- Performed distributed data processing using PySpark  
+- Delivered curated datasets for analytics and business reporting  
+- Integrated Synapse and Power BI for data consumption  
 
 ---
 
@@ -16,16 +27,25 @@ The pipeline ingests raw data from external sources, processes it through distri
 
 ## 🔄 End-to-End Data Flow
 
-**External Sources → Azure Data Factory → Bronze (Raw) → Databricks → Silver (Cleaned) → Gold (Curated) → Synapse → Power BI**
+**External Sources → ADF → Bronze (Raw) → Databricks → Silver (Cleaned) → Gold (Curated) → Synapse → Power BI**
+
+---
+
+## 📁 Repository Structure
+
+- `docs/` → Architecture diagrams and documentation  
+- `notebooks/` → Databricks notebooks (transformations)  
+- `scripts/` → Supporting scripts and pipeline logic  
+- `README.md` → Project documentation  
 
 ---
 
 ## 📂 Data Source
 
-* Dataset: **Adventure Works**
-* Format: Parquet / Structured Data
-* Source Type: External Data Sources
-* Ingestion Method: Azure Data Factory Pipelines
+- Dataset: Adventure Works  
+- Format: Parquet / Structured Data  
+- Source Type: External data sources  
+- Ingestion: Azure Data Factory pipelines  
 
 ---
 
@@ -33,58 +53,56 @@ The pipeline ingests raw data from external sources, processes it through distri
 
 ### 🔧 Tool: Azure Data Factory (ADF)
 
-The Bronze layer is responsible for ingesting raw data into the data lake with minimal transformation.
+Responsible for ingesting raw data into the data lake with minimal transformation.
 
-### ✅ Key Features:
+### Key Features:
 
-* Parameterized pipelines for flexible ingestion
-* Integration with multiple external data sources
-* Automated orchestration using ADF pipelines
-* Support for **Self-Hosted Integration Runtime (SHIR)**
+- Parameterized pipelines for flexible ingestion  
+- Support for multiple data sources  
+- Automated orchestration using ADF pipelines  
+- Integration using Self-Hosted Integration Runtime (SHIR)  
 
-### 📋 Details:
+### Details:
 
-* Format: Parquet
-* Load Type: Batch Processing
-* Write Mode: Append
-* Transformations: None (raw ingestion)
-* Storage: Azure Data Lake Storage Gen2
+- Load Type: Batch processing  
+- Write Mode: Append  
+- Transformations: None  
+- Storage: Azure Data Lake Storage Gen2  
 
-### 🎯 Purpose:
+### Purpose:
 
-* Preserve raw, unmodified data
-* Enable traceability and reprocessing
-* Serve as a single source of truth
+- Preserve raw data in original format  
+- Enable traceability and reprocessing  
+- Act as a single source of truth  
 
 ---
 
-## 🥈 Silver Layer – Data Cleaning & Transformation
+## 🥈 Silver Layer – Data Transformation
 
 ### 🔧 Tool: Azure Databricks (PySpark)
 
-The Silver layer transforms raw Bronze data into clean, structured datasets.
+Transforms raw Bronze data into clean, structured datasets.
 
-### 🔄 Transformations Applied:
+### Transformations:
 
-* Data cleansing (null handling, filtering invalid records)
-* Schema enforcement & standardization
-* Deduplication
-* Data normalization
-* Derived column creation
-* Business rule application
+- Data cleansing and validation  
+- Schema enforcement and standardization  
+- Deduplication  
+- Handling null/missing values  
+- Derived columns and enrichment  
+- Business rule implementation  
 
-### 📋 Details:
+### Details:
 
-* Format: Parquet
-* Load Type: Batch Processing
-* Write Mode: Overwrite
-* Data Model: Cleaned & structured tables
+- Load Type: Batch processing  
+- Write Mode: Overwrite  
+- Output: Cleaned and structured datasets  
 
-### 🎯 Purpose:
+### Purpose:
 
-* Improve data quality and consistency
-* Prepare data for downstream analytics
-* Ensure standardized schemas across datasets
+- Improve data quality  
+- Standardize datasets for downstream use  
+- Prepare data for analytics  
 
 ---
 
@@ -92,32 +110,25 @@ The Silver layer transforms raw Bronze data into clean, structured datasets.
 
 ### 🔧 Tools: Databricks (SQL/PySpark) + Azure Synapse Analytics
 
-The Gold layer delivers **business-ready, aggregated datasets** optimized for analytics and reporting.
+Produces business-ready datasets optimized for analytics and reporting.
 
-### 🔄 Transformations Applied:
+### Transformations:
 
-* Data aggregation (sales, revenue, orders, etc.)
-* KPI calculations
-* Joins across multiple domains (customers, products, sales)
-* Business logic implementation
+- Aggregations (sales, revenue, KPIs)  
+- Data integration across domains  
+- Business logic implementation  
+- Joins across fact and dimension datasets  
 
-### 📊 Data Modeling:
+### Data Modeling:
 
-* Star Schema (Fact & Dimension Tables)
-* Denormalized tables for performance
-* External Tables in Synapse for querying
+- Star schema (Fact & Dimension tables)  
+- Denormalized datasets for performance  
+- External tables in Synapse for querying  
 
-### 📋 Details:
+### Purpose:
 
-* Format: External Tables / Delta / Parquet
-* Load Strategy: Derived from Silver
-* Consumption Layer: Synapse + Power BI
-
-### 🎯 Purpose:
-
-* Enable fast querying and reporting
-* Provide curated datasets for business users
-* Support BI dashboards and analytics
+- Enable fast analytical queries  
+- Deliver curated datasets for reporting and decision-making  
 
 ---
 
@@ -125,91 +136,91 @@ The Gold layer delivers **business-ready, aggregated datasets** optimized for an
 
 ### 🔧 Tools: Azure Synapse Analytics + Power BI
 
-* Interactive dashboards
-* Business reporting (sales trends, KPIs)
-* Ad-hoc SQL queries
-* Data exploration
+- Business intelligence dashboards  
+- Ad-hoc SQL querying  
+- KPI reporting and trend analysis  
+- Data exploration  
 
 ---
 
 ## ⚙️ Technologies Used
 
-* Azure Data Factory (ADF)
-* Azure Data Lake Storage Gen2
-* Azure Databricks
-* Azure Synapse Analytics
-* Power BI
-* PySpark
-* Parquet / Delta Lake
+- Azure Data Factory (ADF)  
+- Azure Data Lake Storage Gen2  
+- Azure Databricks  
+- Azure Synapse Analytics  
+- Power BI  
+- PySpark  
+- Parquet / Delta Lake  
 
 ---
 
 ## 🔐 Security & Governance
 
-### 🔑 Key Components:
+### Key Components:
 
-* **Azure Key Vault**
-  * Secure storage for secrets, credentials, and keys
+- **Azure Key Vault**
+  - Secure storage for secrets and credentials  
 
-* **Managed Identity**
-  * Eliminates need for hardcoded credentials
-  * Enables secure access between Azure services
+- **Managed Identity**
+  - Eliminates hardcoded credentials  
+  - Enables secure service-to-service communication  
 
-* **Databricks Secret Scope**
-  * Securely access secrets inside notebooks
+- **Databricks Secret Scope**
+  - Secure access to credentials within notebooks  
 
-### ✅ Best Practices Implemented:
+### Best Practices:
 
-* No hardcoded credentials
-* Role-based access control (RBAC)
-* Secure data access via managed identities
-* Encryption at rest and in transit
+- No hardcoded credentials  
+- Role-based access control (RBAC)  
+- Secure data access using managed identities  
+- Encryption at rest and in transit  
 
 ---
 
 ## 🔔 Monitoring & Orchestration
 
-### 🔧 Tools:
+### Tools:
 
-* Azure Data Factory Monitoring
-* Logic Apps (Email Notifications)
+- Azure Data Factory Monitoring  
+- Logic Apps (Email Notifications)  
 
-### 📌 Features:
+### Features:
 
-* Pipeline success/failure notifications via email
-* Centralized monitoring of pipeline runs
-* Logging and observability
+- Pipeline success/failure alerts  
+- Centralized pipeline monitoring  
+- Logging and observability  
 
 ---
 
-## 🚀 Key Highlights
+## 🚀 Key Highlights (Technical)
 
-* End-to-end **Medallion Architecture implementation**
-* Scalable and modular pipeline design
-* Secure integration using **Managed Identity & Key Vault**
-* Separation of concerns across data layers
-* Production-ready orchestration with monitoring
-* Integration with **Synapse + Power BI for analytics**
+- End-to-end Medallion Architecture implementation  
+- Scalable and modular pipeline design  
+- Secure integration using Managed Identity & Key Vault  
+- Separation of concerns across data layers  
+- Production-ready orchestration and monitoring  
+- Integration with Synapse and Power BI  
 
 ---
 
 ## 📈 Future Enhancements
 
-* Implement **incremental (delta) loading**
-* Introduce **Delta Lake in Silver & Gold layers**
-* Add **CI/CD pipelines (Azure DevOps / GitHub Actions)**
-* Enhance monitoring with **Azure Monitor & Log Analytics**
-* Optimize cost with **auto-scaling clusters**
-* Implement **data quality checks (Great Expectations / Deequ)**
+- Implement incremental (delta) loading  
+- Extend Delta Lake usage across layers  
+- Add CI/CD pipelines (Azure DevOps / GitHub Actions)  
+- Enhance monitoring with Azure Monitor & Log Analytics  
+- Optimize cost using auto-scaling clusters  
+- Implement data quality checks (Great Expectations / Deequ)  
 
 ---
 
 ## 💬 Conclusion
 
-This project demonstrates how to build a **scalable, secure, and enterprise-grade data engineering pipeline** using Azure services. By leveraging Medallion Architecture, it ensures high data quality, maintainability, and performance for downstream analytics.
+This project demonstrates how to design and implement a **scalable, secure, and enterprise-grade data engineering pipeline** on Azure. It highlights best practices in data ingestion, transformation, modeling, security, and analytics integration.
 
 ---
 
 ## 👨‍💻 Author
 
-Mayur Swami
+**Shailesh Sakule**
